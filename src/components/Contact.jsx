@@ -1,5 +1,58 @@
 
+import { useState } from "react";
+
 function Contact() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+
+  const [status, setStatus] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setStatus("");
+
+    try {
+      const response = await fetch(
+        "https://formspree.io/f/mdegqpqa",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(formData),
+        }
+      );
+
+      if (response.ok) {
+        setStatus("success");
+        setFormData({
+          name: "",
+          email: "",
+          message: "",
+        });
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <section
       id="contact"
@@ -21,7 +74,6 @@ function Contact() {
 
         <div className="grid md:grid-cols-2 gap-8">
 
-          {/* Contact Information */}
           <div className="bg-slate-950 border border-slate-800 rounded-xl p-6">
             <h3 className="text-xl font-bold mb-6">
               Let's Connect
@@ -30,7 +82,12 @@ function Contact() {
             <div className="space-y-5">
               <div>
                 <p className="text-violet-400 text-sm">Email</p>
-                <p className="text-slate-300">Your email address</p>
+                <a
+                  href="mailto:YOUR_EMAIL@gmail.com"
+                  className="text-slate-300 hover:text-violet-400"
+                >
+rp7665086@gmail.com
+                </a>
               </div>
 
               <div>
@@ -44,67 +101,102 @@ function Contact() {
                   Open to opportunities
                 </p>
               </div>
+
               <div>
-  <p className="text-violet-400 text-sm mb-2">Social Links</p>
+                <p className="text-violet-400 text-sm mb-2">
+                  Social Links
+                </p>
+                <div className="flex gap-4">
+                  <a
+                    href="https://github.com/Rahul-Coder-01"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-slate-300 hover:text-violet-400"
+                  >
+                    GitHub →
+                  </a>
 
-  <div className="flex gap-4">
-    <a
-      href="https://github.com/Rahul-Coder-01"
-      target="_blank"
-      rel="noreferrer"
-      className="text-slate-300 hover:text-violet-400"
-    >
-      GitHub →
-    </a>
-
-    <a
-      href="https://www.instagram.com/o.x_rahul_01/"
-      target="_blank"
-      rel="noreferrer"
-      className="text-slate-300 hover:text-violet-400"
-    >
-      Instagram →
-    </a>
-  </div>
-</div>
+                  <a
+                    href="YOUR_INSTAGRAM_LINK"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-slate-300 hover:text-violet-400"
+                  >
+                    Instagram →
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Contact Form UI */}
-          <form className="bg-slate-950 border border-slate-800 rounded-xl p-6">
+          <form
+            onSubmit={handleSubmit}
+            className="bg-slate-950 border border-slate-800 rounded-xl p-6"
+          >
             <div className="mb-5">
-              <label className="block text-sm mb-2">Your Name</label>
+              <label className="block text-sm mb-2">
+                Your Name
+              </label>
               <input
                 type="text"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
                 placeholder="Enter your name"
+                required
                 className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 outline-none focus:border-violet-500"
               />
             </div>
 
             <div className="mb-5">
-              <label className="block text-sm mb-2">Your Email</label>
+              <label className="block text-sm mb-2">
+                Your Email
+              </label>
               <input
                 type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
                 placeholder="Enter your email"
+                required
                 className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 outline-none focus:border-violet-500"
               />
             </div>
 
             <div className="mb-5">
-              <label className="block text-sm mb-2">Message</label>
+              <label className="block text-sm mb-2">
+                Message
+              </label>
               <textarea
                 rows="4"
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
                 placeholder="Write your message..."
+                required
                 className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 outline-none focus:border-violet-500"
-              ></textarea>
+              />
             </div>
 
             <button
-              type="button"
-              className="w-full bg-violet-600 hover:bg-violet-700 py-3 rounded-lg transition"
+              type="submit"
+              disabled={loading}
+              className="w-full bg-violet-600 hover:bg-violet-700 disabled:opacity-50 py-3 rounded-lg transition"
             >
-              Send Message
+              {loading ? "Sending..." : "Send Message"}
             </button>
+
+            {status === "success" && (
+              <p className="text-green-400 text-sm mt-4">
+                Message sent successfully! Thank you.
+              </p>
+            )}
+
+            {status === "error" && (
+              <p className="text-red-400 text-sm mt-4">
+                Message could not be sent. Please try again.
+              </p>
+            )}
           </form>
 
         </div>
