@@ -58,7 +58,7 @@ function Contact() {
     </a>
 
     <a
-      href="YOUR_INSTAGRAM_LINK"
+      href="https://www.instagram.com/o.x_rahul_01/"
       target="_blank"
       rel="noreferrer"
       className="text-slate-300 hover:text-violet-400"
